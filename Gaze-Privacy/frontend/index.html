@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaze-Privacy | Régua Estabilizada</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">Gaze-Privacy</div>
+    <div class="controls">
+      <span id="ws-badge" class="badge">Desconectado</span>
+      <span id="fps-badge" class="badge">FPS: --</span>
+      <label class="slider-wrap" title="Altura da área nítida">
+        Faixa:
+        <input id="ruler-size" type="range" min="8" max="30" value="16" />
+      </label>
+      <label class="slider-wrap" title="Zona morta para travar a régua durante a leitura">
+        Trava:
+        <input id="deadband-size" type="range" min="0" max="12" value="6" />
+      </label>
+      <button id="btn-calibrate">Calibrar (5 pts)</button>
+      <button id="btn-lock-toggle" class="secondary active">Bloqueio: ON</button>
+      <button id="btn-mouse" class="secondary">Mouse</button>
+    </div>
+  </header>
+
+  <main class="document">
+    <h1>Documento Confidencial — Protocolo de Privacidade Visual</h1>
+    <div class="meta">Rastreamento Ocular Clássico • Filtro One Euro + Zona Morta de Leitura</div>
+
+    <h2>1. Proteção de Informações em Ambientes Compartilhados</h2>
+    <p>
+      A leitura de documentos sensíveis, dados corporativos ou avaliações acadêmicas em locais públicos expõe o conteúdo da tela a riscos físicos como o shoulder surfing e capturas fotográficas não autorizadas. Diferente de bloqueios restritos ao sistema operacional, uma camada visual dinâmica protege a informação diretamente no campo de visão do usuário.
+    </p>
+
+    <h2>2. Princípio da Régua de Leitura Horizontal</h2>
+    <p>
+      Em vez de restringir a visão a um ponto circular estreito que gera cansaço visual e saltos bruscos, o sistema utiliza o eixo vertical do olhar para deslocar uma faixa nítida de ponta a ponta da tela, mantendo o monitoramento lateral em segundo plano para detectar desvios fora das bordas do monitor.
+    </p>
+
+    <h2>3. Estabilização Adaptativa sem Atraso Perceptível</h2>
+    <p>
+      Para conciliar estabilidade em webcams simples e baixa latência, o sinal passa por filtragem de mediana, pelo filtro passa-baixa adaptativo One Euro e por uma zona morta de histerese na interface. Assim, micro-tremores durante a leitura de uma linha são suprimidos, enquanto a troca de parágrafo continua fluida.
+    </p>
+
+    <h2>4. Tolerância a Falhas e Bloqueio Preventivo</h2>
+    <p>
+      A leitura simultânea dos dois olhos reduz ruídos por meio de média aritmética e oferece redundância caso um dos olhos sofra oclusão momentânea. Se o usuário desviar o olhar para fora das laterais, do topo ou da base calibrados — ou afastar o rosto além do tempo de uma piscada natural —, o desfoque total é acionado imediatamente.
+    </p>
+  </main>
+
+  <div id="privacy-overlay"></div>
+
+  <div id="gaze-minimap">
+    <span id="minimap-label">OLHAR 2D</span>
+    <div id="minimap-dot"></div>
+  </div>
+
+  <div id="lock-banner">
+    <strong>Conteúdo Protegido</strong>
+    <span id="lock-reason">Retorne o olhar para a tela para continuar a leitura.</span>
+  </div>
+
+  <div id="calibration-screen">
+    <div id="cal-box">
+      <h2 id="cal-title">Calibração — 1 de 5 (Centro)</h2>
+      <p id="cal-msg">
+        Olhe naturalmente para o ponto vermelho e aperte <strong>ESPAÇO</strong> (ou clique na tela). Mantenha o olhar enquanto fica verde.
+      </p>
+      <div id="cal-error"></div>
+    </div>
+    <div id="cal-dot" class="cal-target"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
