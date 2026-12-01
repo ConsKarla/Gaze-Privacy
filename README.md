@@ -1,6 +1,17 @@
 # Gaze-Privacy
 Protótipo de privacidade visual com rastreamento ocular em tempo real via webcam usando visão computacional clássica (Python, OpenCV e WebSockets).
 
+## Declaração sobre Uso de Rede Neural e Checkpoints
+
+Este projeto não utiliza redes neurais (Deep Learning). Por esse motivo, não há treinamento de rede nem arquivos externos de pesos ou checkpoints (como `.pt`, `.h5` ou `.onnx`) para download.
+
+Toda a solução foi desenvolvida com técnicas de Visão Computacional Clássica usando Python, OpenCV e NumPy:
+
+- **Detecção facial:** utiliza o classificador clássico Haar Cascade (`haarcascade_frontalface_default.xml`), baseado no algoritmo de Viola-Jones. Esse arquivo XML já vem embutido na própria biblioteca `opencv-python` e é carregado automaticamente via `cv2.data.haarcascades`, sem necessidade de baixar arquivos externos.
+- **Rastreamento da íris e filtragem:** feito por recorte proporcional da região dos olhos, equalização local de contraste (CLAHE), suavização gaussiana, convolução com kernel circular, limiarização por percentil, momentos de imagem, filtro de mediana e filtro One Euro.
+
+A escolha pela abordagem clássica teve como objetivo manter o processamento leve, funcionando em tempo real apenas na CPU e em webcams comuns, sem depender de GPU.
+
 ## Declaração de Uso de IA Generativa (IAGen)
 
 Este projeto foi desenvolvido com auxílio de Inteligência Artificial Generativa.
